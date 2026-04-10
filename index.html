@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIMAZO | The Art of Living · Sky Blue Elegance</title>
+  <!-- Fonts & GSAP -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    /* ===== RESET & PASTEL SKY BLUE THEME - PERFECTED ===== */
+    :root {
+      --sky-light: #E8F4F8;
+      --sky-soft: #C5E0EB;
+      --sky-deep: #A2CEDD;
+      --sky-glow: #D4EEF5;
+      --cream: #F7FCFE;
+      --warm-white: #FFFFFF;
+      --accent: #6C9EB3;
+      --accent-glow: #8BB8CC;
+      --accent-bright: #4A8CA3;
+      --dark: #1A2E36;
+      --mid: #3C5A66;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { 
+      background: var(--warm-white); 
+      color: var(--dark); 
+      font-family: var(--font-body); 
+      overflow-x: hidden; 
+    }
+
+    /* Custom Cursor - Enhanced */
+    .cursor { 
+      width: 10px; height: 10px; border: 2px solid var(--accent); 
+      border-radius: 50%; position: fixed; pointer-events: none; 
+      z-index: 9999; transition: 0.08s; mix-blend-mode: difference; 
+    }
+    .cursor-follower { 
+      width: 45px; height: 45px; background: rgba(108,158,179,0.12); 
+      border-radius: 50%; position: fixed; pointer-events: none; 
+      z-index: 9998; transition: 0.25s; backdrop-filter: blur(8px);
+      border: 1px solid rgba(108,158,179,0.2);
+    }
+
+    /* ===== NAV ===== */
+    nav { 
+      position:fixed; top:0; left:0; right:0; z-index:1000; 
+      display:flex; align-items:center; justify-content:space-between; 
+      padding:1.8rem 5vw; background:transparent; 
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); 
+    }
+    .nav-logo { 
+      font-family:var(--font-display); font-size:1.8rem; font-weight:600; 
+      letter-spacing:0.15em; color: white; text-decoration:none; 
+      mix-blend-mode: difference; position: relative;
+    }
+    .nav-logo::after {
+      content: ''; position: absolute; bottom: -8px; left: 0;
+      width: 0; height: 2px; background: var(--accent);
+      transition: width 0.4s ease;
+    }
+    .nav-logo:hover::after { width: 100%; }
+    .nav-links { display:flex; gap:2.8rem; list-style:none; }
+    .nav-links a { 
+      font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; 
+      color: white; text-decoration:none; mix-blend-mode: difference;
+      position: relative; padding: 0.5rem 0; font-weight: 500;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 50%;
+      width: 0; height: 1.5px; background: var(--accent-glow);
+      transition: all 0.3s ease; transform: translateX(-50%);
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ===== HERO (UNCHANGED) ===== */
+    #hero { height: 200vh; position: relative; }
+    .zoom-sticky { 
+      position: sticky; top: 0; height: 100vh; width: 100vw; 
+      overflow: hidden; display: flex; align-items: center; justify-content: center; 
+    }
+    .hero-title-wrap { 
+      position: absolute; z-index: 10; text-align: center; width: 100%; 
+      pointer-events: none; 
+    }
+    .hero-title-wrap h1 { 
+      font-family: var(--font-display); 
+      font-size: clamp(4.5rem, 12vw, 12rem); font-weight: 300; 
+      line-height: 0.85; text-transform: uppercase; color: white; 
+      mix-blend-mode: difference; 
+      animation: titleGlow 4s infinite alternate;
+    }
+    @keyframes titleGlow {
+      0% { text-shadow: 0 0 40px rgba(255,255,255,0.1); }
+      100% { text-shadow: 0 0 80px rgba(139,184,204,0.35); }
+    }
+    .hero-title-wrap em { font-style: italic; color: var(--accent); }
+    .fullscreen-img-wrapper { 
+      width: 100%; height: 100%; position: absolute; top: 0; left: 0; z-index: 5; 
+    }
+    .fullscreen-img-wrapper img { 
+      width: 100%; height: 100%; object-fit: cover; 
+      filter: brightness(0.85) contrast(1.15); 
+    }
+
+    /* Hero scroll indicator */
+    .scroll-indicator {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      z-index: 20; color: white; mix-blend-mode: difference;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1.5px; height: 70px; background: white;
+      animation: scrollPulse 2s infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(0.4); opacity: 0.3; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* ===== SHOWCASE - PERFECTED PRODUCT IMAGES ===== */
+    .showcase-container { 
+      padding: 12vh 0; 
+      background: linear-gradient(135deg, var(--cream) 0%, var(--sky-light) 100%);
+      position: relative;
+    }
+    .showcase-container::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .showcase-row { 
+      min-height: 90vh; display: flex; align-items: center; 
+      justify-content: space-between; padding: 0 8%; margin-bottom: 8vh;
+      position: relative;
+    }
+    .showcase-text { 
+      width: 38%; opacity: 0; transform: translateY(40px); 
+      position: relative; z-index: 2;
+    }
+    .showcase-text::before {
+      content: ''; position: absolute; top: -30px; left: -30px;
+      width: 80px; height: 80px; border-left: 2px solid var(--accent);
+      border-top: 2px solid var(--accent); opacity: 0.4;
+    }
+    .showcase-text span { 
+      color: var(--accent-bright); letter-spacing: 6px; font-size: 0.75rem; 
+      display: block; margin-bottom: 1.5rem; text-transform: uppercase; 
+      font-weight: 500; 
+    }
+    .showcase-text h2 { 
+      font-family: var(--font-display); 
+      font-size: clamp(2.8rem, 5vw, 5rem); line-height: 1.1; 
+      margin-bottom: 2rem; font-weight: 400; 
+    }
+    .showcase-text p { 
+      font-size: 1.15rem; color: var(--mid); line-height: 1.8; font-weight: 300; 
+      max-width: 90%;
+    }
+
+    /* Perfect product image containers */
+    .reveal-box { 
+      width: 52%; opacity: 0; position: relative; 
+      border-radius: 40px; overflow: visible;
+      background: radial-gradient(circle at 30% 20%, #ffffff, var(--sky-glow));
+      box-shadow: 0 40px 80px -20px rgba(74,140,163,0.2);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 20px;
+    }
+    .reveal-box:hover { 
+      box-shadow: 0 60px 100px -25px rgba(74,140,163,0.3);
+      transform: scale(1.02);
+    }
+    .reveal-box img { 
+      width: 100%; height: 65vh; object-fit: contain; 
+      filter: drop-shadow(0 30px 50px rgba(26,46,54,0.1)) brightness(1.08) contrast(1.05); 
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: 30px;
+      background: transparent;
+    }
+    .reveal-box:hover img { transform: scale(1.06); }
+    .reveal-left { transform: translateX(-120px); }
+    .reveal-right { transform: translateX(120px); }
+
+    /* Product badge - elegant */
+    .product-badge {
+      position: absolute; top: 0px; right: 0px; z-index: 3;
+      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+      color: white; padding: 0.7rem 2rem;
+      border-radius: 60px; font-size: 0.7rem; letter-spacing: 3px;
+      backdrop-filter: blur(10px); font-weight: 500;
+      box-shadow: 0 10px 30px rgba(74,140,163,0.2);
+      border: 1px solid rgba(255,255,255,0.2);
+      transform: translateY(-50%);
+    }
+
+    /* ===== COMPANY SECTIONS - AMAZING & POLISHED ===== */
+    .section-label {
+      font-size: 0.8rem; letter-spacing: 8px; text-transform: uppercase;
+      color: var(--accent-bright); margin-bottom: 2.5rem; font-weight: 500;
+      display: inline-block; padding: 0.4rem 2rem;
+      background: rgba(108,158,179,0.08); border-radius: 60px;
+      backdrop-filter: blur(8px); border: 1px solid rgba(108,158,179,0.1);
+    }
+
+    .company-section {
+      background: var(--warm-white);
+      padding: 8rem 8% 8rem;
+      position: relative;
+    }
+
+    /* Animated background */
+    .animated-bg {
+      position: absolute; inset: 0; opacity: 0.35;
+      background: radial-gradient(circle at 20% 30%, var(--sky-soft), transparent 50%),
+                  radial-gradient(circle at 80% 70%, var(--accent-glow), transparent 60%);
+      animation: bgShift 12s infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes bgShift {
+      0% { opacity: 0.25; transform: scale(1); }
+      100% { opacity: 0.45; transform: scale(1.08); }
+    }
+
+    .company-grid {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 5rem;
+      align-items: center; position: relative; z-index: 2;
+    }
+    .company-title {
+      font-family: var(--font-display); font-size: clamp(3.2rem, 5.5vw, 5.5rem);
+      font-weight: 400; line-height: 1.1; margin-bottom: 2.5rem;
+      background: linear-gradient(135deg, var(--dark), var(--accent-bright));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .company-desc {
+      font-size: 1.25rem; line-height: 1.9; color: var(--mid);
+      margin-bottom: 3rem; font-weight: 300;
+    }
+    .stat-highlight {
+      display: flex; gap: 3.5rem; margin-top: 2rem;
+    }
+    .stat-item { text-align: left; }
+    .stat-item h4 {
+      font-family: var(--font-display); font-size: 3.8rem; font-weight: 400;
+      color: var(--accent-bright); line-height: 1;
+      text-shadow: 0 8px 20px rgba(74,140,163,0.12);
+    }
+    .stat-item p { color: var(--mid); text-transform: uppercase; letter-spacing: 3px; font-size: 0.75rem; }
+
+    /* Company image */
+    .company-image {
+      background: url('https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/tr:f-webp,w-1200,fo-auto/69845e72ccb3e2fbb75343f7/cat_img/DDLB_1770724109191_vlk2wp8p33qx3kz.jpg') center/cover; 
+      min-height: 420px; border-radius: 60px; 
+      box-shadow: 0 40px 70px -25px rgba(60,90,102,0.25);
+      transition: all 0.4s; border: 1px solid rgba(255,255,255,0.3);
+    }
+    .company-image:hover { transform: scale(1.02); box-shadow: 0 50px 90px -20px rgba(74,140,163,0.3); }
+
+    .value-pillars {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 2.5rem; margin-top: 3rem;
+      position: relative; z-index: 2;
+    }
+    .pillar {
+      background: rgba(255,255,255,0.75); backdrop-filter: blur(20px);
+      padding: 3rem 2.2rem; border-radius: 45px;
+      border: 1px solid rgba(108,158,179,0.15);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 25px 45px -20px rgba(26,46,54,0.05);
+    }
+    .pillar:hover { 
+      background: white; 
+      box-shadow: 0 45px 70px -25px rgba(108,158,179,0.25);
+      transform: translateY(-10px);
+      border-color: var(--accent);
+    }
+    .pillar-icon { font-size: 3rem; margin-bottom: 1.8rem; color: var(--accent); }
+    .pillar h3 { font-family: var(--font-display); font-size: 2.2rem; margin-bottom: 1rem; }
+    .pillar p { color: var(--mid); line-height: 1.7; }
+
+    /* Innovation strip - perfected */
+    .innovation-strip {
+      background: linear-gradient(145deg, var(--sky-light), var(--cream));
+      padding: 7rem 8%; position: relative;
+    }
+    .innovation-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 5rem; position: relative; z-index: 2;
+    }
+    .innovation-header h2 {
+      font-family: var(--font-display); font-size: 4.2rem; font-weight: 300;
+      max-width: 650px; line-height: 1.1;
+    }
+    .badge-link {
+      text-decoration: none; color: var(--dark); font-weight: 500;
+      border-bottom: 2px solid var(--accent); padding-bottom: 10px;
+      font-size: 1rem; letter-spacing: 3px;
+      transition: all 0.3s;
+    }
+    .badge-link:hover { color: var(--accent-bright); padding-bottom: 14px; }
+    .card-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 2.5rem;
+      position: relative; z-index: 2;
+    }
+    .innovation-card {
+      background: rgba(255,255,255,0.85); backdrop-filter: blur(20px);
+      border-radius: 40px; padding: 2.2rem 2.2rem 2.8rem;
+      box-shadow: 0 25px 50px -15px rgba(26,46,54,0.05);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .innovation-card:hover { 
+      transform: translateY(-15px); 
+      box-shadow: 0 45px 80px -20px rgba(74,140,163,0.2);
+      background: white;
+    }
+    .card-img {
+      width: 100%; height: 220px; object-fit: cover; border-radius: 25px;
+      margin-bottom: 2rem; background: linear-gradient(135deg, var(--sky-soft), white);
+      box-shadow: 0 15px 30px -10px rgba(0,0,0,0.05);
+    }
+    .innovation-card h4 { font-family: var(--font-display); font-size: 2.2rem; margin-bottom: 1rem; }
+    .innovation-card p { color: var(--mid); margin-bottom: 2rem; line-height: 1.7; }
+    .card-link { 
+      color: var(--accent-bright); text-decoration: none; font-weight: 500; 
+      letter-spacing: 1.5px; display: inline-flex; align-items: center; gap: 10px;
+      transition: gap 0.3s;
+    }
+    .card-link:hover { gap: 18px; }
+
+    /* Mission banner - glassmorphism */
+    .mission-banner {
+      background: linear-gradient(135deg, var(--dark) 0%, #1a3a44 100%);
+      color: white; padding: 6rem 8%; margin: 4rem 0;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; border-radius: 80px;
+      box-shadow: 0 50px 100px -30px rgba(26,46,54,0.4);
+      position: relative; overflow: hidden;
+    }
+    .mission-banner::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 40%, var(--accent-glow), transparent 70%);
+      opacity: 0.25;
+    }
+    .mission-quote {
+      font-family: var(--font-display); font-size: 3rem; font-style: italic;
+      max-width: 750px; font-weight: 300; line-height: 1.3;
+      position: relative; z-index: 2;
+    }
+    .mission-quote span { color: var(--accent-glow); font-weight: 400; }
+    .btn-ghost {
+      border: 2px solid var(--accent-glow); background: transparent;
+      color: white; padding: 1.3rem 4rem; font-size: 0.9rem; text-transform: uppercase;
+      letter-spacing: 5px; text-decoration: none; border-radius: 60px;
+      transition: all 0.3s; position: relative; z-index: 2;
+      backdrop-filter: blur(10px); font-weight: 500;
+    }
+    .btn-ghost:hover { 
+      background: var(--accent-glow); color: var(--dark); 
+      box-shadow: 0 15px 40px rgba(139,184,204,0.3);
+    }
+
+    /* Recognition marquee */
+    .recognition-marquee {
+      padding: 3.5rem 0; white-space: nowrap; overflow: hidden;
+      border-top: 1px solid rgba(108,158,179,0.15);
+      border-bottom: 1px solid rgba(108,158,179,0.15);
+      background: rgba(255,255,255,0.5);
+    }
+    .marquee-content {
+      display: inline-block; animation: marquee 25s linear infinite;
+      font-family: var(--font-display); font-size: 2rem; letter-spacing: 6px;
+    }
+    .marquee-content span { margin: 0 3.5rem; opacity: 0.5; }
+    .marquee-content strong { color: var(--accent-bright); font-weight: 600; }
+
+    /* ===== FOOTER ===== */
+    footer { 
+      background: linear-gradient(180deg, #15262e 0%, var(--dark) 100%);
+      color: white; padding: 10vh 8% 5vh; 
+      position: relative; 
+    }
+    .footer-top { 
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 4rem; 
+      padding-bottom: 8vh; border-bottom: 1px solid rgba(255,255,255,0.06); 
+    }
+    .footer-brand h3 { 
+      font-family: var(--font-display); font-size: 3.8rem; letter-spacing: 6px; 
+      margin-bottom: 1.8rem; color: var(--accent-glow);
+      text-shadow: 0 8px 25px rgba(139,184,204,0.15);
+    }
+    .footer-brand p { opacity: 0.55; max-width: 320px; line-height: 1.7; }
+    .footer-links h4 { 
+      font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase; 
+      margin-bottom: 2.2rem; color: var(--accent-glow); 
+    }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 1.2rem; }
+    .footer-links a { color: white; text-decoration: none; opacity: 0.45; transition: all 0.3s; font-size: 0.95rem; }
+    .footer-links a:hover { opacity: 1; color: var(--accent-glow); padding-left: 6px; }
+    .footer-bottom { 
+      display: flex; justify-content: space-between; align-items: center; 
+      padding-top: 5vh; opacity: 0.35; font-size: 0.75rem; letter-spacing: 2px; 
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:968px){
+      .showcase-row { flex-direction: column !important; text-align: center; padding: 8vh 5%; }
+      .showcase-text, .reveal-box { width: 100%; }
+      .showcase-text::before { display: none; }
+      .showcase-text p { max-width: 100%; }
+      .reveal-box img { height: 50vh; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .company-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .value-pillars { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: 1fr; }
+      .innovation-header { flex-direction: column; align-items: start; gap: 1.5rem; }
+      .mission-banner { flex-direction: column; gap: 2.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">DIMAZO</a>
+  <ul class="nav-links">
+    <li><a href="#showcase">Showcase</a></li>
+    <li><a href="#company">OneT</a></li>
+    <li><a href="https://dimazo.in" target="_blank">The House</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="zoom-sticky">
+    <div class="hero-title-wrap">
+      <h1 id="hero-title">Beyond<br><em>The Ordinary</em></h1>
+    </div>
+    <div class="fullscreen-img-wrapper" id="hero-img">
+      <img src="https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/tr:f-webp,w-1600,fo-auto/69845e72ccb3e2fbb75343f7/cat_img/DDLB_1770724109191_vlk2wp8p33qx3kz.jpg" alt="Dimazo Hero">
+    </div>
+    <div class="scroll-indicator">
+      <span>Discover</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE - PERFECTED PRODUCTS -->
+<section class="showcase-container" id="showcase">
+  
+  <div class="showcase-row">
+    <div class="reveal-box reveal-left" id="prod-1">
+      <span class="product-badge">BESTSELLER</span>
+      <img src="https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/tr:f-webp,w-1000,fo-auto/69845e72ccb3e2fbb75343f7/template/1772447180963_NTCNVEQZ7M_2026-03-02_1.jpg" alt="Signature Flask">
+    </div>
+    <div class="showcase-text" id="text-1">
+      <span>01 · Collection</span>
+      <h2>Signature Glassware</h2>
+      <p>A fusion of clarity and strength. Our signature series utilizes medical-grade borosilicate, ensuring every sip is as pure as intended.</p>
+    </div>
+  </div>
+
+  <div class="showcase-row" style="flex-direction: row-reverse;">
+    <div class="reveal-box reveal-right" id="prod-2">
+      <span class="product-badge">PRO EDITION</span>
+      <img src="https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/tr:f-webp,w-1000,fo-auto/69845e72ccb3e2fbb75343f7/template/1772447180963_CTJN3EZPFY_2026-03-02_2.jpg" alt="Titan Gym Bottle">
+    </div>
+    <div class="showcase-text" id="text-2" style="text-align: right;">
+      <span>02 · Performance</span>
+      <h2>The Titan Series</h2>
+      <p>Built for the unyielding. With a 2.2L capacity and high-impact polymers, the Titan is the ultimate companion for endurance and peak performance.</p>
+    </div>
+  </div>
+
+  <div class="showcase-row">
+    <div class="reveal-box reveal-left" id="prod-3">
+      <span class="product-badge">NEW</span>
+      <img src="https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/tr:f-webp,w-1000,fo-auto/69845e72ccb3e2fbb75343f7/template/1772447180963_TVPDP3PPH4_2026-03-02_3.jpg" alt="Airtight Storage">
+    </div>
+    <div class="showcase-text" id="text-3">
+      <span>03 · Utility</span>
+      <h2>Smart Preservation</h2>
+      <p>Rethink kitchen efficiency. Our airtight container systems feature precision-engineered vacuum seals to keep your nutrients locked in longer.</p>
+    </div>
+  </div>
+
+  <div class="showcase-row" style="flex-direction: row-reverse;">
+    <div class="reveal-box reveal-right" id="prod-4">
+      <span class="product-badge">CHEF'S PICK</span>
+      <img src="https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/tr:f-webp,w-1000,fo-auto/69845e72ccb3e2fbb75343f7/template/1772447180963_IFS5HF8KR7_2026-03-02_4.jpg" alt="Chef's Choice">
+    </div>
+    <div class="showcase-text" id="text-4" style="text-align: right;">
+      <span>04 · Culinary</span>
+      <h2>The Chef's Palette</h2>
+      <p>Tools designed for masters. Our kitchen accessories bring professional-grade ergonomics to the home kitchen, making every prep a masterpiece.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Recognition Marquee -->
+<div class="recognition-marquee">
+  <div class="marquee-content">
+    <span>✦</span> <strong>AWWWARDS</strong> <span>HONORABLE MENTION 2026</span> 
+    <span>✦</span> <strong>RED DOT</strong> <span>DESIGN CONCEPT</span> 
+    <span>✦</span> <strong>MADE IN INDIA</strong> <span>EXCELLENCE</span>
+    <span>✦</span> <strong>AWWWARDS</strong> <span>HONORABLE MENTION 2026</span> 
+    <span>✦</span> <strong>RED DOT</strong> <span>DESIGN CONCEPT</span> 
+    <span>✦</span> <strong>MADE IN INDIA</strong> <span>EXCELLENCE</span>
+  </div>
+</div>
+
+<!-- COMPANY SECTION -->
+<section id="company" class="company-section" style="position: relative;">
+  <div class="animated-bg"></div>
+  <div class="section-label">— The Atelier —</div>
+  <div class="company-grid">
+    <div>
+      <h2 class="company-title">Engineering <br>everyday <em style="color:var(--accent); -webkit-text-fill-color: var(--accent);">elegance</em></h2>
+      <p class="company-desc">Dimazo stands at the confluence of industrial precision and poetic minimalism. Since 2026, we have been redefining the way you hydrate, store, and create — with materials that endure and design that inspires.</p>
+      <div class="stat-highlight">
+        <div class="stat-item"><h4>12+</h4><p>Countries</p></div>
+        <div class="stat-item"><h4>100K+</h4><p>Happy Homes</p></div>
+        <div class="stat-item"><h4>0%</h4><p>Compromise</p></div>
+      </div>
+    </div>
+    <div class="company-image"></div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="company-section" style="padding-top: 2rem;">
+  <div class="section-label">Our core commitments</div>
+  <div class="value-pillars">
+    <div class="pillar">
+      <div class="pillar-icon">⚙️</div>
+      <h3>Precision</h3>
+      <p>German‑grade engineering meets Indian craftsmanship. Every seal, every thread is tested to perform beyond expectation.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">🌿</div>
+      <h3>Sustainability</h3>
+      <p>Borosilicate glass, recycled stainless steel, and BPA‑free polymers. We design for longevity, not landfill.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">✨</div>
+      <h3>Timelessness</h3>
+      <p>Inspired by modernist architecture and serene skies. Our products age with grace, never with trend.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INNOVATION LAB -->
+<section class="innovation-strip">
+  <div class="innovation-header">
+    <h2>The Innovation Lab</h2>
+    <a href="#" class="badge-link">Explore R&D →</a>
+  </div>
+  <div class="card-grid">
+    <div class="innovation-card">
+      <img class="card-img" src="https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/tr:f-webp,w-600,fo-auto/69845e72ccb3e2fbb75343f7/template/1772447180963_NTCNVEQZ7M_2026-03-02_1.jpg" alt="Glassware tech">
+      <h4>ThermoCore™</h4>
+      <p>Double‑wall insulation with pure copper lining. Keeps beverages at ideal temperature for 24+ hours.</p>
+      <a href="#" class="card-link">Discover →</a>
+    </div>
+    <div class="innovation-card">
+      <img class="card-img" src="https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/tr:f-webp,w-600,fo-auto/69845e72ccb3e2fbb75343f7/template/1772447180963_CTJN3EZPFY_2026-03-02_2.jpg" alt="Titan durability">
+      <h4>ImpactShield</h4>
+      <p>Military‑grade polymer construction, tested to withstand 2.5m drops. Built for gyms, trails, and everyday knocks.</p>
+      <a href="#" class="card-link">Learn more →</a>
+    </div>
+    <div class="innovation-card">
+      <img class="card-img" src="https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/tr:f-webp,w-600,fo-auto/69845e72ccb3e2fbb75343f7/template/1772447180963_TVPDP3PPH4_2026-03-02_3.jpg" alt="Airtight seal">
+      <h4>VacuLock™ Seal</h4>
+      <p>Air‑tight silicone gasket that extends freshness up to 3x. Reduces food waste without plastic wraps.</p>
+      <a href="#" class="card-link">Specs →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION BANNER -->
+<div class="mission-banner">
+  <div class="mission-quote">
+    "We don't just design <span>objects</span>. <br>We craft rituals for the <span>modern connoisseur</span>."
+  </div>
+  <a href="https://dimazo.in" target="_blank" class="btn-ghost">Visit The House →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>DIMAZO</h3>
+      <p>Defining the intersection of industrial engineering and lifestyle aesthetics since 2026.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Innovation Lab</a></li>
+        <li><a href="#">Press Relations</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Signature Glass</a></li>
+        <li><a href="#">Titan Performance</a></li>
+        <li><a href="#">Kitchen Ecosystem</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 DIMAZO GLOBAL. ALL RIGHTS RESERVED.</p>
+    <p>DESIGNED IN INDIA · PRIVACY · TERMS</p>
+  </div>
+</footer>
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Custom cursor
+  const cursor = document.querySelector('.cursor');
+  const follower = document.querySelector('.cursor-follower');
+  document.addEventListener('mousemove', (e) => {
+    gsap.to(cursor, { x: e.clientX - 5, y: e.clientY - 5, duration: 0.08 });
+    gsap.to(follower, { x: e.clientX - 22, y: e.clientY - 22, duration: 0.4 });
+  });
+  document.querySelectorAll('a, button, .pillar, .innovation-card, .reveal-box').forEach(el => {
+    el.addEventListener('mouseenter', () => gsap.to(follower, { scale: 1.4, background: 'rgba(108,158,179,0.2)', borderColor: 'var(--accent)' }));
+    el.addEventListener('mouseleave', () => gsap.to(follower, { scale: 1, background: 'rgba(108,158,179,0.12)', borderColor: 'rgba(108,158,179,0.2)' }));
+  });
+
+  // ===== HERO ZOOM (UNCHANGED) =====
+  gsap.to("#hero-img img", {
+    scale: 1.4,
+    scrollTrigger: {
+      trigger: "#hero",
+      start: "top top",
+      end: "bottom top",
+      scrub: 1.2
+    }
+  });
+
+  gsap.to("#hero-title", {
+    y: -150,
+    opacity: 0,
+    scrollTrigger: {
+      trigger: "#hero",
+      start: "top top",
+      end: "center top",
+      scrub: 1
+    }
+  });
+
+  // ===== NAV COLOR CHANGE =====
+  ScrollTrigger.create({
+    trigger: "#showcase",
+    start: "top 10%",
+    onEnter: () => gsap.to("nav", { 
+      backgroundColor: "rgba(255, 253, 249, 0.92)", 
+      backdropFilter: "blur(24px)", 
+      borderBottom: "1px solid rgba(108,158,179,0.15)",
+      boxShadow: "0 4px 30px rgba(26,46,54,0.03)"
+    }),
+    onLeaveBack: () => gsap.to("nav", { 
+      backgroundColor: "transparent", 
+      backdropFilter: "blur(0px)", 
+      borderBottom: "1px solid transparent",
+      boxShadow: "none"
+    })
+  });
+
+  // ===== STAGGERED REVEALS (SAME) =====
+  const revealGroups = [
+    { img: "#prod-1", text: "#text-1" },
+    { img: "#prod-2", text: "#text-2" },
+    { img: "#prod-3", text: "#text-3" },
+    { img: "#prod-4", text: "#text-4" }
+  ];
+
+  revealGroups.forEach(group => {
+    gsap.to(group.img, {
+      x: 0,
+      opacity: 1,
+      scrollTrigger: {
+        trigger: group.img,
+        start: "top 80%",
+        end: "top 20%",
+        scrub: 1.2
+      }
+    });
+
+    gsap.to(group.text, {
+      y: 0,
+      opacity: 1,
+      duration: 1.2,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: group.text,
+        start: "top 85%"
+      }
+    });
+  });
+
+  // Additional polished animations
+  gsap.from(".pillar", {
+    scrollTrigger: { trigger: ".value-pillars", start: "top 80%" },
+    y: 70, opacity: 0, duration: 0.9, stagger: 0.12, ease: "power3.out"
+  });
+  gsap.from(".innovation-card", {
+    scrollTrigger: { trigger: ".card-grid", start: "top 85%" },
+    y: 60, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power3.out"
+  });
+  gsap.from(".mission-banner", {
+    scrollTrigger: { trigger: ".mission-banner", start: "top 85%" },
+    scale: 0.92, opacity: 0, duration: 1, ease: "power3.out"
+  });
+  gsap.from(".company-image", {
+    scrollTrigger: { trigger: ".company-grid", start: "top 80%" },
+    x: 50, opacity: 0, duration: 1.2, ease: "power3.out"
+  });
+</script>
+</body>
+</html>
